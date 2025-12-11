@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="header-content">
+                <i class="fas fa-clipboard-list header-icon"></i>
+                <h1>Todo List</h1>
+                <p class="header-subtitle">Stay organized and productive</p>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- ADD TASK SECTION -->
+            <section class="add-task-section">
+                <div class="section-card">
+                    <h2 class="section-title">
+                        <i class="fas fa-plus-circle"></i>
+                        Add New Task
+                    </h2>
+                    
+                    <form id="todoForm" class="task-form">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <div class="input-with-icon">
+                                    <i class="fas fa-tasks input-icon"></i>
+                                    <input 
+                                        type="text" 
+                                        id="taskInput" 
+                                        placeholder="Add a todo..."
+                                        required
+                                    >
+                                </div>
+                                <div class="error-message" id="taskError"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <div class="input-with-icon">
+                                    <i class="fas fa-calendar-alt input-icon"></i>
+                                    <input 
+                                        type="date" 
+                                        id="dateInput"
+                                        required
+                                    >
+                                </div>
+                                <div class="error-message" id="dateError"></div>
+                            </div>
+                            
+                            <button type="submit" class="add-button">
+                                <i class="fas fa-plus"></i>
+                                <span>Add Task</span>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="delete-all-container">
+                        <button id="deleteAllBtn" class="delete-all-btn">
+                            <i class="fas fa-trash-alt"></i>
+                            DELETE ALL
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FILTER SECTION -->
+            <section class="filter-section">
+                <div class="section-card">
+                    <h2 class="section-title">
+                        <i class="fas fa-filter"></i>
+                        FILTER TASKS
+                    </h2>
+                    
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-filter="all">
+                            <i class="fas fa-list"></i>
+                            All Tasks
+                        </button>
+                        <button class="filter-btn" data-filter="pending">
+                            <i class="fas fa-clock"></i>
+                            Pending
+                        </button>
+                        <button class="filter-btn" data-filter="completed">
+                            <i class="fas fa-check-circle"></i>
+                            Completed
+                        </button>
+                        <button class="filter-btn" data-filter="today">
+                            <i class="fas fa-calendar-day"></i>
+                            Today
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TASK LIST TABLE -->
+            <section class="task-list-section">
+                <div class="section-card">
+                    <h2 class="section-title">
+                        <i class="fas fa-clipboard-list"></i>
+                        Your Tasks
+                    </h2>
+                    
+                    <!-- TABLE CONTAINER -->
+                    <div class="table-container">
+                        <!-- TABLE HEADER -->
+                        <div class="table-header">
+                            <div class="table-row header-row">
+                                <div class="table-cell header-cell" style="flex: 3;">
+                                    <i class="fas fa-tasks"></i>
+                                    TASK
+                                </div>
+                                <div class="table-cell header-cell" style="flex: 2;">
+                                    <i class="fas fa-calendar"></i>
+                                    DUE DATE
+                                </div>
+                                <div class="table-cell header-cell" style="flex: 1.5;">
+                                    <i class="fas fa-info-circle"></i>
+                                    STATUS
+                                </div>
+                                <div class="table-cell header-cell" style="flex: 1.5;">
+                                    <i class="fas fa-cogs"></i>
+                                    ACTIONS
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- TABLE BODY -->
+                        <div class="table-body" id="taskTableBody">
+                            <!-- Tasks will be loaded here by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- TASK COUNTER -->
+                    <div class="task-counter">
+                        <div class="counter-item">
+                            <span class="counter-label">Total:</span>
+                            <span class="counter-value" id="totalTasks">0</span>
+                        </div>
+                        <div class="counter-item">
+                            <span class="counter-label">Pending:</span>
+                            <span class="counter-value" id="pendingTasks">0</span>
+                        </div>
+                        <div class="counter-item">
+                            <span class="counter-label">Completed:</span>
+                            <span class="counter-value" id="completedTasks">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <p>Todo List App • CodingCamp Mini Project • <span id="currentYear">2025</span></p>
+                <p class="footer-note">Tasks are saved automatically in your browser</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>
